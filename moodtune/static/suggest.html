@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>提案 - MoodTune</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <style>
+    body { overflow: hidden; }
+
+    .suggest-page {
+      position: relative;
+      height: 100dvh;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* ぼかし背景 */
+    .bg-blur {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(60px) brightness(0.3) saturate(1.5);
+      transform: scale(1.1);
+      transition: background-image 0.5s ease;
+      z-index: 0;
+    }
+
+    /* オーバーレイ */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,15,0.4) 0%, rgba(10,10,15,0.7) 100%);
+      z-index: 1;
+    }
+
+    /* コンテンツ */
+    .content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px 32px;
+    }
+
+    /* ヘッダー */
+    .suggest-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 20px 0 8px;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 0;
+    }
+
+    .back-btn:hover { color: var(--text); }
+
+    .track-counter {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* カードエリア */
+    .card-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      position: relative;
+    }
+
+    .track-card {
+      width: 100%;
+      max-width: 320px;
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .track-card.slide-up {
+      animation: slideUp 0.3s ease forwards;
+    }
+
+    .track-card.slide-down {
+      animation: slideDown 0.3s ease forwards;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(0); opacity: 1; }
+      to   { transform: translateY(-60px); opacity: 0; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(0); opacity: 1; }
+      to   { transform: translateY(60px); opacity: 0; }
+    }
+
+    .jacket {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .jacket-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      background: var(--surface2);
+    }
+
+    .track-info {
+      padding: 20px;
+    }
+
+    .track-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Spotify埋め込みプレイヤー */
+    .player-area {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .player-area.visible {
+      display: block;
+    }
+
+    .play-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--glow-pink);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .play-btn:active { transform: scale(0.92); }
+
+    /* スワイプヒント */
+    .swipe-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    /* 空状態 */
+    .empty-wrapper {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="suggest-page">
+    <div class="bg-blur" id="bgBlur"></div>
+    <div class="overlay"></div>
+
+    <div class="content">
+      <!-- ヘッダー -->
+      <div class="suggest-header">
+        <a href="/" class="back-btn">← 気分を選び直す</a>
+        <span class="track-counter" id="counter"></span>
+      </div>
+
+      <!-- カードエリア -->
+      <div class="card-area" id="cardArea">
+        <!-- ローディング -->
+        <div class="loading" id="loadingState">
+          <div class="spinner"></div>
+          <span class="text-muted text-sm">曲を探しています...</span>
+        </div>
+
+        <!-- 空状態 -->
+        <div class="empty-wrapper" id="emptyState">
+          <div class="empty-state-icon">😔</div>
+          <div class="empty-state-title">曲が見つかりませんでした</div>
+          <div class="empty-state-desc">別の気分を選んでみてください</div>
+          <a href="/" style="text-decoration:none;margin-top:8px;">
+            <button class="btn btn-primary" style="width:auto;padding:12px 28px;">気分を選び直す</button>
+          </a>
+        </div>
+
+        <!-- トラックカード -->
+        <div class="track-card" id="trackCard" style="display:none;">
+          <img class="jacket" id="jacket" src="" alt="アルバムジャケット" />
+          <div class="track-info">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="overflow:hidden;flex:1;">
+                <div class="track-title" id="trackTitle"></div>
+                <div class="track-artist" id="trackArtist"></div>
+              </div>
+              <button class="play-btn" id="playBtn" aria-label="再生">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="track-meta">
+              <span id="trackAlbum"></span>
+              <span id="trackDuration"></span>
+            </div>
+            <!-- Spotify埋め込みプレイヤー -->
+            <div class="player-area" id="playerArea"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- スワイプヒント -->
+      <div class="swipe-hint" id="swipeHint" style="display:none;">
+        <span>↑ 前の曲 ／ ↓ 次の曲</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/suggest.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "tracks": [
+    {
+      "spotify_id": "0VjIjW4GlUZAMYd2vXMi3b",
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "album": "After Hours",
+      "duration_ms": 200040,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36",
+      "tags": ["エネルギッシュ", "アゲアゲ", "明るい"]
+    },
+    {
+      "spotify_id": "7qiZfU4dY1lWllzX7mPBI3",
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "album": "÷ (Divide)",
+      "duration_ms": 233713,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b273ba5db46f4b838ef6027e6f96",
+      "tags": ["明るい", "アゲアゲ", "エネルギッシュ"]
+    },
+    {
+      "spotify_id": "4iJyoBOLtHqaWYs3wyVLDQ",
+      "title": "Photograph",
+      "artist": "Ed Sheeran",
+      "album": "x (Multiply)",
+      "duration_ms": 258640,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b273909a2b7e2a7f5a1b3c9a4f2e",
+      "tags": ["エモい", "センチメンタル", "感動"]
+    },
+    {
+      "spotify_id": "3n3Ppam7vgaVa1iaRUIOKE",
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "album": "Hot Fuss",
+      "duration_ms": 222973,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2739b9b36b0e22870b9f541085e",
+      "tags": ["エモい", "切ない", "エネルギッシュ"]
+    },
+    {
+      "spotify_id": "1mea3bSkSGXuIRvnydlB5b",
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "album": "Future Nostalgia",
+      "duration_ms": 203064,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2734bc66095f8a70bc4e6593f4f",
+      "tags": ["アゲアゲ", "明るい", "エネルギッシュ"]
+    },
+    {
+      "spotify_id": "6habFhsOp2NvshLv26DqMb",
+      "title": "Stay With Me",
+      "artist": "Sam Smith",
+      "album": "In the Lonely Hour",
+      "duration_ms": 172013,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b273f3e9a2d09f8c4e5b6c8d9e0f",
+      "tags": ["切ない", "センチメンタル", "エモい"]
+    },
+    {
+      "spotify_id": "0pqnGHJpmpxLKifKRmU6WP",
+      "title": "Someone Like You",
+      "artist": "Adele",
+      "album": "21",
+      "duration_ms": 285013,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b273372a5b2cc44c4c3e9d8e2f4b",
+      "tags": ["切ない", "センチメンタル", "感動"]
+    },
+    {
+      "spotify_id": "3AJwUDP919kvQ9QcozQPxg",
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "album": "A Night at the Opera",
+      "duration_ms": 354320,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2739216060d56ba8b342c0e1a2c",
+      "tags": ["感動", "エネルギッシュ", "エモい"]
+    },
+    {
+      "spotify_id": "2takcwOaAZWiXQijPHIx7B",
+      "title": "Weightless",
+      "artist": "Marconi Union",
+      "album": "Weightless",
+      "duration_ms": 480000,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2731a8f4e3c9d0e8b7f2c4d5e6f",
+      "tags": ["落ち着く", "センチメンタル", "エモい"]
+    },
+    {
+      "spotify_id": "5ghIJDpPoe3CfHMGu71E6T",
+      "title": "Happy",
+      "artist": "Pharrell Williams",
+      "album": "G I R L",
+      "duration_ms": 232720,
+      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2730d4a2e4d8b3c9f1e5a7b8c9d",
+      "tags": ["明るい", "アゲアゲ", "エネルギッシュ"]
+    }
+  ]
+}

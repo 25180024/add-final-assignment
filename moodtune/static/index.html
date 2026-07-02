@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>MoodTune</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <style>
+    body {
+      overflow: hidden;
+    }
+
+    .top-page {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px 32px;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    .header {
+      padding: 20px 0 12px;
+    }
+
+    .login-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .login-btn:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .login-btn.logged-in {
+      color: #1db954;
+      border-color: rgba(29, 185, 84, 0.3);
+    }
+
+    /* タイトル */
+    .title-area {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .title-main {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .title-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* 円形タグレイアウト */
+    .tag-circle-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      flex-shrink: 0;
+    }
+
+    .tag-circle-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .tag-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+
+    /* 選択数インジケーター */
+    .selection-info {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      height: 20px;
+      transition: opacity 0.2s;
+    }
+
+    .selection-info .count {
+      color: var(--accent-pink);
+      font-weight: 700;
+    }
+
+    /* ボトムエリア */
+    .bottom-area {
+      margin-top: auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .register-btn {
+      display: none;
+    }
+
+    .register-btn.visible {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-page">
+    <!-- ヘッダー -->
+    <div class="header" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+      <span class="header-logo">MoodTune</span>
+      <a id="authBtn" href="/login" class="login-btn">
+        <span id="authIcon">👤</span>
+        <span id="authLabel">ログイン</span>
+      </a>
+    </div>
+
+    <!-- タイトル -->
+    <div class="title-area">
+      <div class="title-main">今の気分は？</div>
+      <div class="title-sub">タグを選んで曲を探そう（複数選択可）</div>
+    </div>
+
+    <!-- 円形タグ配置 -->
+    <div class="tag-circle-container" id="tagCircle">
+      <div class="tag-circle-center">🎵</div>
+    </div>
+
+    <!-- 選択数 -->
+    <div class="selection-info" id="selectionInfo"></div>
+
+    <!-- ボトムエリア -->
+    <div class="bottom-area">
+      <a id="registerLink" href="/register" style="text-decoration:none;display:none;">
+        <button class="btn btn-secondary">🏷️ タグを登録する</button>
+      </a>
+      <button class="btn btn-primary" id="decideBtn" disabled>決定</button>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    const TAGS = ["明るい", "エモい", "切ない", "アゲアゲ", "感動", "エネルギッシュ", "落ち着く", "センチメンタル"];
+    const RADIUS = 110;
+    const CENTER = 150;
+    let selectedTags = new Set();
+
+    // 円形にタグボタンを配置
+    function renderTagButtons() {
+      const container = document.getElementById("tagCircle");
+      TAGS.forEach((tag, i) => {
+        const angle = (i / TAGS.length) * 2 * Math.PI - Math.PI / 2;
+        const x = CENTER + RADIUS * Math.cos(angle);
+        const y = CENTER + RADIUS * Math.sin(angle);
+
+        const btn = document.createElement("button");
+        btn.className = "tag-btn";
+        btn.dataset.tag = tag;
+        btn.textContent = tag;
+        btn.style.left = `${x}px`;
+        btn.style.top = `${y}px`;
+        btn.addEventListener("click", () => toggleTag(tag, btn));
+        container.appendChild(btn);
+      });
+    }
+
+    function toggleTag(tag, btn) {
+      if (selectedTags.has(tag)) {
+        selectedTags.delete(tag);
+        btn.classList.remove("active");
+      } else {
+        selectedTags.add(tag);
+        btn.classList.add("active");
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      const count = selectedTags.size;
+      const info = document.getElementById("selectionInfo");
+      const decideBtn = document.getElementById("decideBtn");
+
+      if (count > 0) {
+        info.innerHTML = `<span class="count">${count}</span> 個選択中`;
+        decideBtn.disabled = false;
+      } else {
+        info.textContent = "";
+        decideBtn.disabled = true;
+      }
+    }
+
+    // 決定ボタン
+    document.getElementById("decideBtn").addEventListener("click", () => {
+      if (selectedTags.size === 0) return;
+      const params = new URLSearchParams();
+      params.set("moods", Array.from(selectedTags).join(","));
+      window.location.href = `/suggest?${params.toString()}`;
+    });
+
+    // ログイン状態を反映
+    async function initAuth() {
+      const me = await fetchMe();
+      const authBtn = document.getElementById("authBtn");
+      const authIcon = document.getElementById("authIcon");
+      const authLabel = document.getElementById("authLabel");
+      const registerLink = document.getElementById("registerLink");
+
+      if (me.logged_in) {
+        authBtn.href = "/auth/logout";
+        authIcon.textContent = "✓";
+        authLabel.textContent = me.user_name || "ログイン中";
+        authBtn.classList.add("logged-in");
+        registerLink.style.display = "block";
+      } else {
+        authBtn.href = "/login";
+      }
+    }
+
+    renderTagButtons();
+    initAuth();
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+import random
+from fastapi import APIRouter, Request, HTTPException
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+from services.data import load_tracks, get_tags_for_track, set_tags_for_track, VALID_TAGS
+from services.spotify import get_saved_tracks
+
+router = APIRouter()
+
+
+class TagsRequest(BaseModel):
+    tags: list[str]
+
+
+@router.get("/api/tracks")
+async def get_tracks(request: Request):
+    """固定楽曲一覧を返す。"""
+    tracks = load_tracks()
+    user_id = request.session.get("user_id")
+    # ユーザータグをマージして返す
+    result = []
+    for track in tracks:
+        tags = get_tags_for_track(track["spotify_id"], user_id)
+        result.append({**track, "tags": tags})
+    return JSONResponse(result)
+
+
+@router.get("/api/tracks/favorites")
+async def get_favorite_tracks(request: Request):
+    """
+    ログインユーザー: Spotifyお気に入り曲を返す。
+    未ログイン: 固定50曲をシャッフルして返す。
+    """
+    access_token = request.session.get("access_token")
+    user_id = request.session.get("user_id")
+
+    if access_token and user_id:
+        try:
+            tracks = await get_saved_tracks(access_token)
+            # ユーザータグがあればマージ
+            from services.data import load_user_tags
+            user_tags_all = load_user_tags()
+            user_tracks_tags = user_tags_all.get(user_id, {})
+            result = []
+            for track in tracks:
+                track_id = track["spotify_id"]
+                tags = user_tracks_tags.get(track_id, [])
+                result.append({**track, "tags": tags})
+            return JSONResponse(result)
+        except Exception:
+            # トークン切れなどの場合は固定曲にフォールバック
+            pass
+
+    # 未ログインまたはエラー時: 固定曲をシャッフル
+    tracks = load_tracks()
+    random.shuffle(tracks)
+    return JSONResponse(tracks)
+
+
+@router.get("/api/tracks/{track_id}/tags")
+async def get_track_tags(track_id: str, request: Request):
+    """曲のタグを返す。"""
+    user_id = request.session.get("user_id")
+    tags = get_tags_for_track(track_id, user_id)
+    return JSONResponse({"track_id": track_id, "tags": tags})
+
+
+@router.post("/api/tracks/{track_id}/tags")
+async def set_track_tags(track_id: str, body: TagsRequest, request: Request):
+    """タグを登録する（ログインユーザーのみ）。"""
+    user_id = request.session.get("user_id")
+    if not user_id:
+        raise HTTPException(status_code=401, detail="ログインが必要です")
+
+    # バリデーション
+    invalid_tags = [t for t in body.tags if t not in VALID_TAGS]
+    if invalid_tags:
+        raise HTTPException(status_code=400, detail=f"無効なタグ: {invalid_tags}")
+    if len(body.tags) > 5:
+        raise HTTPException(status_code=400, detail="タグは最大5つまでです")
+
+    set_tags_for_track(track_id, user_id, body.tags)
+    return JSONResponse({"track_id": track_id, "tags": body.tags, "status": "ok"})
