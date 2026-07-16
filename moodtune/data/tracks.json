@@ -6,8 +6,12 @@
       "artist": "The Weeknd",
       "album": "After Hours",
       "duration_ms": 200040,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36",
-      "tags": ["エネルギッシュ", "アゲアゲ", "明るい"]
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
+      "tags": [
+        "エネルギッシュ",
+        "アゲアゲ",
+        "明るい"
+      ]
     },
     {
       "spotify_id": "7qiZfU4dY1lWllzX7mPBI3",
@@ -15,26 +19,38 @@
       "artist": "Ed Sheeran",
       "album": "÷ (Divide)",
       "duration_ms": 233713,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b273ba5db46f4b838ef6027e6f96",
-      "tags": ["明るい", "アゲアゲ", "エネルギッシュ"]
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ba5db46f4b838ef6027e6f96",
+      "tags": [
+        "明るい",
+        "アゲアゲ",
+        "エネルギッシュ"
+      ]
     },
     {
-      "spotify_id": "4iJyoBOLtHqaWYs3wyVLDQ",
-      "title": "Photograph",
-      "artist": "Ed Sheeran",
-      "album": "x (Multiply)",
-      "duration_ms": 258640,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b273909a2b7e2a7f5a1b3c9a4f2e",
-      "tags": ["エモい", "センチメンタル", "感動"]
+      "spotify_id": "7w87IxuO7BDcJ3YUqCyMTT",
+      "title": "Pumped Up Kicks",
+      "artist": "Foster the People",
+      "album": "Torches",
+      "duration_ms": 239720,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02121d5f92cf90576907dfb1e5",
+      "tags": [
+        "落ち着く",
+        "センチメンタル",
+        "エモい"
+      ]
     },
     {
-      "spotify_id": "3n3Ppam7vgaVa1iaRUIOKE",
-      "title": "Mr. Brightside",
-      "artist": "The Killers",
-      "album": "Hot Fuss",
-      "duration_ms": 222973,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2739b9b36b0e22870b9f541085e",
-      "tags": ["エモい", "切ない", "エネルギッシュ"]
+      "spotify_id": "4xqrdfXkTW4T0RauPLv3WA",
+      "title": "Heather",
+      "artist": "Conan Gray",
+      "album": "Kid Krow",
+      "duration_ms": 198661,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0225fb12689bbc453d22c322fc",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "エモい"
+      ]
     },
     {
       "spotify_id": "1mea3bSkSGXuIRvnydlB5b",
@@ -42,8 +58,12 @@
       "artist": "Dua Lipa",
       "album": "Future Nostalgia",
       "duration_ms": 203064,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2734bc66095f8a70bc4e6593f4f",
-      "tags": ["アゲアゲ", "明るい", "エネルギッシュ"]
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027749ecd2742e95db24897759",
+      "tags": [
+        "アゲアゲ",
+        "明るい",
+        "エネルギッシュ"
+      ]
     },
     {
       "spotify_id": "6habFhsOp2NvshLv26DqMb",
@@ -51,8 +71,12 @@
       "artist": "Sam Smith",
       "album": "In the Lonely Hour",
       "duration_ms": 172013,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b273f3e9a2d09f8c4e5b6c8d9e0f",
-      "tags": ["切ない", "センチメンタル", "エモい"]
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ef0d4234e1a645740f77d59c",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "エモい"
+      ]
     },
     {
       "spotify_id": "0pqnGHJpmpxLKifKRmU6WP",
@@ -60,8 +84,12 @@
       "artist": "Adele",
       "album": "21",
       "duration_ms": 285013,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b273372a5b2cc44c4c3e9d8e2f4b",
-      "tags": ["切ない", "センチメンタル", "感動"]
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e025675e83f707f1d7271e5cf8a",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "感動"
+      ]
     },
     {
       "spotify_id": "3AJwUDP919kvQ9QcozQPxg",
@@ -69,8 +97,12 @@
       "artist": "Queen",
       "album": "A Night at the Opera",
       "duration_ms": 354320,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2739216060d56ba8b342c0e1a2c",
-      "tags": ["感動", "エネルギッシュ", "エモい"]
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029164bafe9aaa168d93f4816a",
+      "tags": [
+        "感動",
+        "エネルギッシュ",
+        "エモい"
+      ]
     },
     {
       "spotify_id": "2takcwOaAZWiXQijPHIx7B",
@@ -78,8 +110,12 @@
       "artist": "Marconi Union",
       "album": "Weightless",
       "duration_ms": 480000,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2731a8f4e3c9d0e8b7f2c4d5e6f",
-      "tags": ["落ち着く", "センチメンタル", "エモい"]
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0248cf14e1e805e59e001b10ea",
+      "tags": [
+        "落ち着く",
+        "センチメンタル",
+        "エモい"
+      ]
     },
     {
       "spotify_id": "5ghIJDpPoe3CfHMGu71E6T",
@@ -87,8 +123,532 @@
       "artist": "Pharrell Williams",
       "album": "G I R L",
       "duration_ms": 232720,
-      "jacket_url": "https://i.scdn.co/image/ab67616d0000b2730d4a2e4d8b3c9f1e5a7b8c9d",
-      "tags": ["明るい", "アゲアゲ", "エネルギッシュ"]
+      "jacket_url": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02444f118a9126af9e1483dcc0",
+      "tags": [
+        "明るい",
+        "アゲアゲ",
+        "エネルギッシュ"
+      ]
+    },
+    {
+      "spotify_id": "1BxfuPKGuaTgP7aM0Bbdwr",
+      "title": "Watermelon Sugar",
+      "artist": "Harry Styles",
+      "album": "Fine Line",
+      "duration_ms": 174000,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e787cffec20aa2a396a61647",
+      "tags": [
+        "明るい",
+        "アゲアゲ",
+        "落ち着く"
+      ]
+    },
+    {
+      "spotify_id": "3DXncPQOG4VBw3QHh3S817",
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "album": "SOUR",
+      "duration_ms": 242014,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027a993075e27042a11896b8fb",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "5HCyWlXZPP0y6Gqq8TgA20",
+      "title": "good 4 u",
+      "artist": "Olivia Rodrigo",
+      "album": "SOUR",
+      "duration_ms": 178147,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b4d59e6fa7e5e7cbc57ac33a",
+      "tags": [
+        "エネルギッシュ",
+        "アゲアゲ",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "6I9VzXrHxO9rA9A5euc8Ak",
+      "title": "Peaches",
+      "artist": "Justin Bieber",
+      "album": "Justice",
+      "duration_ms": 198082,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02efc6988972cb04105f002cd4",
+      "tags": [
+        "明るい",
+        "落ち着く",
+        "アゲアゲ"
+      ]
+    },
+    {
+      "spotify_id": "2Fxmhks0bxGSBdJ92vM42m",
+      "title": "Don't Start Now",
+      "artist": "Dua Lipa",
+      "album": "Future Nostalgia",
+      "duration_ms": 183289,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0250a3147b4edd7701a876c6ce",
+      "tags": [
+        "アゲアゲ",
+        "エネルギッシュ",
+        "明るい"
+      ]
+    },
+    {
+      "spotify_id": "0ct6r3EGTcMLPtrXHDvVjc",
+      "title": "sweater weather",
+      "artist": "The Neighbourhood",
+      "album": "I Love You.",
+      "duration_ms": 242560,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e020ae4f4d42e4a09f3a29f64ad",
+      "tags": [
+        "センチメンタル",
+        "落ち着く",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "4cluDES4hQEUhmXj6TXkSo",
+      "title": "Redbone",
+      "artist": "Childish Gambino",
+      "album": "Awaken, My Love!",
+      "duration_ms": 326800,
+      "jacket_url": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024a5584795dc73860653a9a3e",
+      "tags": [
+        "落ち着く",
+        "センチメンタル",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "6K4t31amVTZDgR3sKmwUJJ",
+      "title": "Hotel California",
+      "artist": "Eagles",
+      "album": "Hotel California",
+      "duration_ms": 391000,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029e1cfc756886ac782e363d79",
+      "tags": [
+        "センチメンタル",
+        "落ち着く",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "0BCPKOYdS2jbQ8iyB56Zns",
+      "title": "Clocks",
+      "artist": "Coldplay",
+      "album": "A Rush of Blood to the Head",
+      "duration_ms": 307373,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02de09e02aa7febf30b7c02d82",
+      "tags": [
+        "感動",
+        "エモい",
+        "エネルギッシュ"
+      ]
+    },
+    {
+      "spotify_id": "3JvKfv6T31zO0ini8iNItO",
+      "title": "Fix You",
+      "artist": "Coldplay",
+      "album": "X&Y",
+      "duration_ms": 295413,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029adb17697c5a5bb02b5cebb7",
+      "tags": [
+        "感動",
+        "切ない",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "5XeFesFbtLpXzIVDNQP22n",
+      "title": "Yellow",
+      "artist": "Coldplay",
+      "album": "Parachutes",
+      "duration_ms": 266866,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024ae1c4c5c45aabe565499163",
+      "tags": [
+        "感動",
+        "明るい",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "0gplL1WMoJ6iYaPgMCL0gX",
+      "title": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "album": "Nevermind",
+      "duration_ms": 301240,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c6b577e4c4a6d326354a89f7",
+      "tags": [
+        "エネルギッシュ",
+        "アゲアゲ",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "4u7EnebtmKWzUH433cf5Qv",
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "album": "8 Mile",
+      "duration_ms": 326440,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ce4f1737bc8a646c8c4bd25a",
+      "tags": [
+        "エネルギッシュ",
+        "アゲアゲ",
+        "感動"
+      ]
+    },
+    {
+      "spotify_id": "32OlwWuMpZ6b0aN2RZOeMS",
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson ft. Bruno Mars",
+      "album": "Uptown Special",
+      "duration_ms": 270000,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029860171ddfee17f77a570cf6",
+      "tags": [
+        "アゲアゲ",
+        "明るい",
+        "エネルギッシュ"
+      ]
+    },
+    {
+      "spotify_id": "3ee8Jmje8o58CHK66QrVC2",
+      "title": "Thunder",
+      "artist": "Imagine Dragons",
+      "album": "Evolve",
+      "duration_ms": 187146,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c84b393d12905582609d5094",
+      "tags": [
+        "エネルギッシュ",
+        "アゲアゲ",
+        "感動"
+      ]
+    },
+    {
+      "spotify_id": "0tKcYR2II1VCQWT79i5NrW",
+      "title": "Demons",
+      "artist": "Imagine Dragons",
+      "album": "Night Visions",
+      "duration_ms": 177000,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e025675e83f707f1d7271e5cf8a",
+      "tags": [
+        "エモい",
+        "センチメンタル",
+        "感動"
+      ]
+    },
+    {
+      "spotify_id": "0pqnGHJpmpxLKifKRmU6WP",
+      "title": "Believer",
+      "artist": "Imagine Dragons",
+      "album": "Evolve",
+      "duration_ms": 204346,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e025675e83f707f1d7271e5cf8a",
+      "tags": [
+        "エネルギッシュ",
+        "アゲアゲ",
+        "感動"
+      ]
+    },
+    {
+      "spotify_id": "7GhIk7Il098yCjg4BQjzvb",
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "album": "Native",
+      "duration_ms": 257200,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0215ebbedaacef61af244262a8",
+      "tags": [
+        "明るい",
+        "感動",
+        "エネルギッシュ"
+      ]
+    },
+    {
+      "spotify_id": "2WfaOiMkCvy7F5fcp2zZ8L",
+      "title": "Shallow",
+      "artist": "Lady Gaga & Bradley Cooper",
+      "album": "A Star Is Born Soundtrack",
+      "duration_ms": 216000,
+      "jacket_url": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e8dd4db47e7177c63b0b7d53",
+      "tags": [
+        "感動",
+        "エモい",
+        "切ない"
+      ]
+    },
+    {
+      "spotify_id": "1WkMMavIMc4JZ8cfMmxHkI",
+      "title": "Rolling in the Deep",
+      "artist": "Adele",
+      "album": "21",
+      "duration_ms": 228533,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ef37416970812293c08e8a78",
+      "tags": [
+        "エネルギッシュ",
+        "エモい",
+        "感動"
+      ]
+    },
+    {
+      "spotify_id": "4HBZA5flZLE435QTztThqH",
+      "title": "Hello",
+      "artist": "Adele",
+      "album": "25",
+      "duration_ms": 295000,
+      "jacket_url": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022babb9dbd8f5146112f1bf86",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "感動"
+      ]
+    },
+    {
+      "spotify_id": "3hRV0jL3vUpRrcy398teAU",
+      "title": "Let Her Go",
+      "artist": "Passenger",
+      "album": "All the Little Lights",
+      "duration_ms": 252213,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b4916183f769aca218acb85f",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "1BxfuPKGuaTgP7aM0Bbdwr",
+      "title": "Cruel Summer",
+      "artist": "Taylor Swift",
+      "album": "Lover",
+      "duration_ms": 178426,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e787cffec20aa2a396a61647",
+      "tags": [
+        "アゲアゲ",
+        "エモい",
+        "センチメンタル"
+      ]
+    },
+    {
+      "spotify_id": "4aebBr4JAihzJQR0CiIZJv",
+      "title": "Thinking Out Loud",
+      "artist": "Ed Sheeran",
+      "album": "x (Multiply)",
+      "duration_ms": 281560,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027b9888dc365b8f957c63df14",
+      "tags": [
+        "感動",
+        "明るい",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "0e7ipj03S05BNilyu5bRzt",
+      "title": "rockstar",
+      "artist": "Post Malone ft. 21 Savage",
+      "album": "beerbongs & bentleys",
+      "duration_ms": 218146,
+      "jacket_url": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b1c4b76e23414c9f20242268",
+      "tags": [
+        "アゲアゲ",
+        "エネルギッシュ",
+        "センチメンタル"
+      ]
+    },
+    {
+      "spotify_id": "3jjujdWJ72nww5eGnfs2E7",
+      "title": "Sunflower",
+      "artist": "Post Malone & Swae Lee",
+      "album": "Spider-Man: Into the Spider-Verse",
+      "duration_ms": 158040,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0225180571abce9472f61bd722",
+      "tags": [
+        "明るい",
+        "落ち着く",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "2LBqCSwhJGcFQeTHMVGwy3",
+      "title": "Circles",
+      "artist": "Post Malone",
+      "album": "Hollywood's Bleeding",
+      "duration_ms": 215280,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a",
+      "tags": [
+        "センチメンタル",
+        "切ない",
+        "落ち着く"
+      ]
+    },
+    {
+      "spotify_id": "2KslE17cAJNHTsI2MI0jb2",
+      "title": "One Dance",
+      "artist": "Drake",
+      "album": "Views",
+      "duration_ms": 173987,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02741fd4807f442af3f7359316",
+      "tags": [
+        "アゲアゲ",
+        "落ち着く",
+        "明るい"
+      ]
+    },
+    {
+      "spotify_id": "6DCZcSspjsKoFjzjrWoCdn",
+      "title": "God's Plan",
+      "artist": "Drake",
+      "album": "Scorpion",
+      "duration_ms": 198853,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f907de96b9a4fbc04accc0d5",
+      "tags": [
+        "落ち着く",
+        "センチメンタル",
+        "アゲアゲ"
+      ]
+    },
+    {
+      "spotify_id": "5Z01UMMf7V1o0MzF86s6WJ",
+      "title": "bad guy",
+      "artist": "Billie Eilish",
+      "album": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
+      "duration_ms": 194088,
+      "jacket_url": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02eab40fc794b88b9d1e012578",
+      "tags": [
+        "アゲアゲ",
+        "エネルギッシュ",
+        "センチメンタル"
+      ]
+    },
+    {
+      "spotify_id": "0u2P5u6lvoDfwTYjAADbn4",
+      "title": "lovely",
+      "artist": "Billie Eilish & Khalid",
+      "album": "13 Reasons Why Season 2",
+      "duration_ms": 200185,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028a3f0a3ca7929dea23cd274c",
+      "tags": [
+        "センチメンタル",
+        "切ない",
+        "落ち着く"
+      ]
+    },
+    {
+      "spotify_id": "4ZtFanR9U6ndgddUvNcjcG",
+      "title": "Ocean Eyes",
+      "artist": "Billie Eilish",
+      "album": "dont smile at me",
+      "duration_ms": 201333,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "tags": [
+        "センチメンタル",
+        "落ち着く",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "6NPVjNh8Jhru9xOmyQigds",
+      "title": "Happier",
+      "artist": "Marshmello & Bastille",
+      "album": "Joytime III",
+      "duration_ms": 214373,
+      "jacket_url": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e89d2c2a3db129062b3b4e4f",
+      "tags": [
+        "明るい",
+        "センチメンタル",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "4ZtFanR9U6ndgddUvNcjcG",
+      "title": "Stay",
+      "artist": "The Kid LAROI & Justin Bieber",
+      "album": "Stay",
+      "duration_ms": 141805,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "tags": [
+        "エモい",
+        "切ない",
+        "センチメンタル"
+      ]
+    },
+    {
+      "spotify_id": "6f3Slt0GbA2bPZlz0aIFXN",
+      "title": "Heat Waves",
+      "artist": "Glass Animals",
+      "album": "Dreamland",
+      "duration_ms": 238805,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b47fe51d7b639a08c342ca6c",
+      "tags": [
+        "センチメンタル",
+        "落ち着く",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "4LRPiXqCikLlN15c3yImP7",
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "album": "Harry's House",
+      "duration_ms": 167303,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0282ce362511fb3d9dda6578ee",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "明るい"
+      ]
+    },
+    {
+      "spotify_id": "4LRPiXqCikLlN15c3yImP7",
+      "title": "Anti-Hero",
+      "artist": "Taylor Swift",
+      "album": "Midnights",
+      "duration_ms": 200690,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0282ce362511fb3d9dda6578ee",
+      "tags": [
+        "センチメンタル",
+        "明るい",
+        "エモい"
+      ]
+    },
+    {
+      "spotify_id": "0V3wPSX9ygBnCm8psDIegu",
+      "title": "All Too Well (10 Minute Version)",
+      "artist": "Taylor Swift",
+      "album": "Red (Taylor's Version)",
+      "duration_ms": 613387,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02bb54dde68cd23e2a268ae0f5",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "感動"
+      ]
+    },
+    {
+      "spotify_id": "3skn2lauGk7Dx6bVIt5DVj",
+      "title": "Electric Feel",
+      "artist": "MGMT",
+      "album": "Oracular Spectacular",
+      "duration_ms": 229480,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0228933b808bfb4cbbd0385400",
+      "tags": [
+        "アゲアゲ",
+        "明るい",
+        "落ち着く"
+      ]
+    },
+    {
+      "spotify_id": "5QO79kh1waicV47BqGRL3g",
+      "title": "Save Your Tears",
+      "artist": "The Weeknd",
+      "album": "After Hours",
+      "duration_ms": 215626,
+      "jacket_url": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
+      "tags": [
+        "切ない",
+        "センチメンタル",
+        "アゲアゲ"
+      ]
     }
   ]
 }

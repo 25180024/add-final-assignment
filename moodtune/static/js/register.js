@@ -2,12 +2,62 @@
 // MoodTune - タグ登録画面JS
 // ===========================
 
+function getImageUrl(url) {
+  if (!url) return "";
+  return `/api/image-proxy?url=${encodeURIComponent(url)}`;
+}
+
 const TAGS = ["明るい", "エモい", "切ない", "アゲアゲ", "感動", "エネルギッシュ", "落ち着く", "センチメンタル"];
 const MAX_TAGS = 5;
 
 let tracks = [];
 let currentIndex = 0;
 let selectedTags = new Set();
+let playerVisible = false;
+
+function showRegPlayer(spotifyId) {
+  const area = document.getElementById("regPlayerArea");
+  area.innerHTML = `<iframe
+    src="https://open.spotify.com/embed/track/${spotifyId}?utm_source=generator&theme=0"
+    width="100%"
+    height="80"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"
+    title="Spotifyプレイヤー"
+  ></iframe>`;
+  area.classList.add("visible");
+  playerVisible = true;
+  const btn = document.getElementById("regPlayBtn");
+  btn.setAttribute("aria-pressed", "true");
+  btn.setAttribute("aria-label", "停止");
+  btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+  </svg>`;
+}
+
+function hideRegPlayer() {
+  const area = document.getElementById("regPlayerArea");
+  area.innerHTML = "";
+  area.classList.remove("visible");
+  playerVisible = false;
+  const btn = document.getElementById("regPlayBtn");
+  btn.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-label", "再生");
+  btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+    <path d="M8 5v14l11-7z"/>
+  </svg>`;
+}
+
+document.getElementById("regPlayBtn").addEventListener("click", () => {
+  const track = tracks[currentIndex];
+  if (!track) return;
+  if (playerVisible) {
+    hideRegPlayer();
+  } else {
+    showRegPlayer(track.spotify_id);
+  }
+});
 
 async function init() {
   // ログイン確認
@@ -42,15 +92,18 @@ function renderTrack(index) {
   const track = tracks[index];
   if (!track) return;
 
+  // 曲が変わったらプレイヤーをリセット
+  hideRegPlayer();
+
   selectedTags = new Set(track.tags || []);
 
   // UI更新
   const jacket = document.getElementById("regJacket");
-  if (track.jacket_url) {
-    jacket.src = track.jacket_url;
-  } else {
+  jacket.onerror = () => {
     jacket.src = "";
-  }
+    jacket.style.background = "var(--surface2)";
+  };
+  jacket.src = track.jacket_url ? getImageUrl(track.jacket_url) : "";
   document.getElementById("regTitle").textContent = track.title;
   document.getElementById("regArtist").textContent = track.artist;
   document.getElementById("regCounter").textContent = `${index + 1} / ${tracks.length}`;

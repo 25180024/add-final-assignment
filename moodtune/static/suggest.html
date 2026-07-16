@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>提案 - MoodTune</title>
+  <title>おすすめ曲 - MoodTune</title>
+  <meta name="description" content="あなたの気分にぴったりの曲をMoodTuneが提案します。" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <!-- Favicon -->
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/static/css/style.css" />
   <style>
     body { overflow: hidden; }
@@ -93,25 +98,56 @@
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 24px;
       overflow: hidden;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      /* transform/opacity のみ使用（コンポジット層でアニメーション） */
+      will-change: transform, opacity;
     }
 
     .track-card.slide-up {
-      animation: slideUp 0.3s ease forwards;
+      animation: slideUp 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     .track-card.slide-down {
-      animation: slideDown 0.3s ease forwards;
+      animation: slideDown 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .track-card.slide-in-up {
+      animation: slideInUp 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .track-card.slide-in-down {
+      animation: slideInDown 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     @keyframes slideUp {
-      from { transform: translateY(0); opacity: 1; }
-      to   { transform: translateY(-60px); opacity: 0; }
+      from { transform: translateY(0) translateZ(0); opacity: 1; }
+      to   { transform: translateY(-60px) translateZ(0); opacity: 0; }
     }
 
     @keyframes slideDown {
-      from { transform: translateY(0); opacity: 1; }
-      to   { transform: translateY(60px); opacity: 0; }
+      from { transform: translateY(0) translateZ(0); opacity: 1; }
+      to   { transform: translateY(60px) translateZ(0); opacity: 0; }
+    }
+
+    @keyframes slideInUp {
+      from { transform: translateY(60px) translateZ(0); opacity: 0; }
+      to   { transform: translateY(0) translateZ(0); opacity: 1; }
+    }
+
+    @keyframes slideInDown {
+      from { transform: translateY(-60px) translateZ(0); opacity: 0; }
+      to   { transform: translateY(0) translateZ(0); opacity: 1; }
+    }
+
+    /* prefers-reduced-motion: アニメーションを無効化 */
+    @media (prefers-reduced-motion: reduce) {
+      .track-card.slide-up,
+      .track-card.slide-down,
+      .track-card.slide-in-up,
+      .track-card.slide-in-down {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
     }
 
     .jacket {
@@ -230,8 +266,8 @@
       <!-- カードエリア -->
       <div class="card-area" id="cardArea">
         <!-- ローディング -->
-        <div class="loading" id="loadingState">
-          <div class="spinner"></div>
+        <div class="loading" id="loadingState" aria-live="polite" aria-busy="true">
+          <div class="spinner" aria-hidden="true"></div>
           <span class="text-muted text-sm">曲を探しています...</span>
         </div>
 
@@ -246,16 +282,17 @@
         </div>
 
         <!-- トラックカード -->
-        <div class="track-card" id="trackCard" style="display:none;">
-          <img class="jacket" id="jacket" src="" alt="アルバムジャケット" />
+        <article class="track-card" id="trackCard" style="display:none;" aria-label="楽曲カード">
+          <img class="jacket" id="jacket" src="" alt="" />
+          <div class="jacket-placeholder" id="jacketPlaceholder" style="display:none;">🎵</div>
           <div class="track-info">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
               <div style="overflow:hidden;flex:1;">
-                <div class="track-title" id="trackTitle"></div>
+                <div class="track-title" id="trackTitle" role="heading" aria-level="2"></div>
                 <div class="track-artist" id="trackArtist"></div>
               </div>
-              <button class="play-btn" id="playBtn" aria-label="再生">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+              <button class="play-btn" id="playBtn" aria-label="再生" aria-pressed="false">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
                   <path d="M8 5v14l11-7z"/>
                 </svg>
               </button>
@@ -265,9 +302,9 @@
               <span id="trackDuration"></span>
             </div>
             <!-- Spotify埋め込みプレイヤー -->
-            <div class="player-area" id="playerArea"></div>
+            <div class="player-area" id="playerArea" aria-label="Spotifyプレイヤー"></div>
           </div>
-        </div>
+        </article>
       </div>
 
       <!-- スワイプヒント -->

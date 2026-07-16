@@ -3,6 +3,14 @@
 // ===========================
 
 /**
+ * Spotify画像URLをプロキシ経由URLに変換する
+ */
+function proxyImageUrl(url) {
+  if (!url) return "";
+  return `/api/image-proxy?url=${encodeURIComponent(url)}`;
+}
+
+/**
  * ログイン状態を取得してUIに反映する
  */
 async function fetchMe() {

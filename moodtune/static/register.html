@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>タグ登録 - MoodTune</title>
+  <meta name="description" content="お気に入り曲に気分タグを登録して、より精度の高い音楽提案を受けましょう。" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <!-- Favicon -->
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/static/css/style.css" />
   <style>
     body { overflow: hidden; }
@@ -76,6 +81,36 @@
       background: var(--surface2);
     }
 
+    /* 再生ボタン */
+    .reg-play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--glow-pink);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+    .reg-play-btn:active { transform: scale(0.92); }
+
+    /* Spotifyプレイヤーエリア */
+    .reg-player-area {
+      display: none;
+      border-top: 1px solid var(--border);
+    }
+    .reg-player-area.visible {
+      display: block;
+    }
+    .reg-player-area iframe {
+      display: block;
+      width: 100%;
+    }
+
     .reg-track-info {
       overflow: hidden;
       flex: 1;
@@ -105,7 +140,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       overflow-y: auto;
-      max-height: 280px;
+      max-height: 220px;
     }
 
     /* ボトムエリア */
@@ -173,8 +208,8 @@
     <div style="flex:1;width:100%;display:flex;flex-direction:column;overflow:hidden;" id="mainContent">
 
       <!-- ローディング -->
-      <div class="loading" id="loadingState">
-        <div class="spinner"></div>
+      <div class="loading" id="loadingState" aria-live="polite" aria-busy="true">
+        <div class="spinner" aria-hidden="true"></div>
         <span class="text-muted text-sm">曲を読み込んでいます...</span>
       </div>
 
@@ -187,14 +222,22 @@
               <div class="reg-track-title" id="regTitle"></div>
               <div class="reg-track-artist" id="regArtist"></div>
             </div>
+            <!-- 再生ボタン -->
+            <button class="reg-play-btn" id="regPlayBtn" aria-label="再生" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
           </div>
+          <!-- Spotify埋め込みプレイヤー -->
+          <div class="reg-player-area" id="regPlayerArea"></div>
           <div class="tag-list" id="tagList"></div>
         </div>
       </div>
 
       <!-- 完了状態 -->
-      <div class="complete-state" id="completeState">
-        <div class="complete-icon">🎉</div>
+      <div class="complete-state" id="completeState" aria-live="assertive">
+        <div class="complete-icon" aria-hidden="true">🎉</div>
         <div class="complete-title">登録完了！</div>
         <div class="complete-desc">タグの登録が完了しました。<br>気分で曲を探してみましょう。</div>
         <a href="/" style="text-decoration:none;width:100%;">
@@ -208,7 +251,7 @@
       <div class="reg-count-info">
         <span class="count" id="tagCount">0</span> / 5 タグ選択中
       </div>
-      <button class="btn btn-primary" id="registerBtn" disabled>登録して次へ</button>
+      <button class="btn btn-primary" id="registerBtn" disabled aria-disabled="true">登録して次へ</button>
       <button class="btn btn-ghost" id="skipBtn">スキップ</button>
     </div>
   </div>

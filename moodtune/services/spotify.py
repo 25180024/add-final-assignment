@@ -1,8 +1,11 @@
 import httpx
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()
+# .env のパスを明示的に指定（moodtune/ 直下）
+_env_path = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(dotenv_path=_env_path)
 
 SPOTIFY_API_BASE = "https://api.spotify.com/v1"
 SPOTIFY_AUTH_BASE = "https://accounts.spotify.com"

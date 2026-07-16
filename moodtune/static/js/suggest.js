@@ -2,6 +2,12 @@
 // MoodTune - 提案画面JS
 // ===========================
 
+// 画像をプロキシ経由で取得（app.jsのproxyImageUrlが使えない場合の保険）
+function getImageUrl(url) {
+  if (!url) return "";
+  return `/api/image-proxy?url=${encodeURIComponent(url)}`;
+}
+
 let tracks = [];
 let currentIndex = 0;
 let isAnimating = false;
@@ -50,22 +56,35 @@ function renderTrack(index) {
   // 背景ぼかし
   const bg = document.getElementById("bgBlur");
   if (track.jacket_url) {
-    bg.style.backgroundImage = `url(${track.jacket_url})`;
+    bg.style.backgroundImage = `url(${getImageUrl(track.jacket_url)})`;
   } else {
     bg.style.backgroundImage = "none";
   }
 
   // ジャケット
   const jacket = document.getElementById("jacket");
+  const placeholder = document.getElementById("jacketPlaceholder");
   if (track.jacket_url) {
-    jacket.src = track.jacket_url;
-    jacket.style.display = "block";
+    jacket.alt = `${track.title} - ${track.artist} のアルバムジャケット`;
+    jacket.onerror = () => {
+      jacket.style.display = "none";
+      placeholder.style.display = "flex";
+    };
+    jacket.onload = () => {
+      placeholder.style.display = "none";
+      jacket.style.display = "block";
+    };
+    jacket.src = getImageUrl(track.jacket_url);
   } else {
     jacket.style.display = "none";
+    placeholder.style.display = "flex";
   }
 
   document.getElementById("trackTitle").textContent = track.title;
   document.getElementById("trackArtist").textContent = track.artist;
+
+  // カードのaria-labelを更新
+  document.getElementById("trackCard").setAttribute("aria-label", `${track.title} by ${track.artist}`);
   document.getElementById("trackAlbum").textContent = track.album;
   document.getElementById("trackDuration").textContent = formatDuration(track.duration_ms);
   document.getElementById("counter").textContent = `${index + 1} / ${tracks.length}`;
@@ -83,13 +102,17 @@ function showPlayer(trackId) {
     frameborder="0"
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
     loading="lazy"
+    title="Spotify プレイヤー"
   ></iframe>`;
   area.classList.add("visible");
   playerVisible = true;
 
-  // 再生ボタンを停止アイコンに変更
-  document.getElementById("playBtn").innerHTML = `
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+  // 再生ボタンを停止アイコンに変更（aria-pressed / aria-label 更新）
+  const btn = document.getElementById("playBtn");
+  btn.setAttribute("aria-pressed", "true");
+  btn.setAttribute("aria-label", "停止");
+  btn.innerHTML = `
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
       <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
     </svg>`;
 }
@@ -99,8 +122,12 @@ function hidePlayer() {
   area.innerHTML = "";
   area.classList.remove("visible");
   playerVisible = false;
-  document.getElementById("playBtn").innerHTML = `
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+
+  const btn = document.getElementById("playBtn");
+  btn.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-label", "再生");
+  btn.innerHTML = `
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
       <path d="M8 5v14l11-7z"/>
     </svg>`;
 }
@@ -116,7 +143,7 @@ document.getElementById("playBtn").addEventListener("click", () => {
   }
 });
 
-// 曲切り替えアニメーション
+// 曲切り替えアニメーション（transform/opacity のみ使用）
 function changeTrack(direction) {
   if (isAnimating) return;
 
@@ -128,17 +155,30 @@ function changeTrack(direction) {
 
   isAnimating = true;
   const card = document.getElementById("trackCard");
-  const animClass = direction > 0 ? "slide-up" : "slide-down";
 
-  card.classList.add(animClass);
-  setTimeout(() => {
-    card.classList.remove(animClass);
-    card.style.opacity = "0";
+  // アウトアニメーション（transform + opacity のみ、レイアウト変更なし）
+  const outClass = direction > 0 ? "slide-up" : "slide-down";
+  const inClass = direction > 0 ? "slide-in-up" : "slide-in-down";
+
+  card.classList.add(outClass);
+
+  // animationend を使い、タイマーとの競合を防ぐ
+  card.addEventListener("animationend", function onOut() {
+    card.removeEventListener("animationend", onOut);
+    card.classList.remove(outClass);
+
+    // コンテンツ更新（アニメーション停止中に実施）
     currentIndex = nextIndex;
     renderTrack(currentIndex);
-    card.style.opacity = "1";
-    isAnimating = false;
-  }, 280);
+
+    // インアニメーション
+    card.classList.add(inClass);
+    card.addEventListener("animationend", function onIn() {
+      card.removeEventListener("animationend", onIn);
+      card.classList.remove(inClass);
+      isAnimating = false;
+    }, { once: true });
+  }, { once: true });
 }
 
 // スワイプ操作

@@ -1,6 +1,7 @@
 import random
+import httpx
 from fastapi import APIRouter, Request, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 from services.data import load_tracks, get_tags_for_track, set_tags_for_track, VALID_TAGS
 from services.spotify import get_saved_tracks
@@ -28,7 +29,7 @@ async def get_tracks(request: Request):
 @router.get("/api/tracks/favorites")
 async def get_favorite_tracks(request: Request):
     """
-    ログインユーザー: Spotifyお気に入り曲を返す。
+    ログインユーザー: Spotifyお気に入り曲を返す（失敗時は固定50曲）。
     未ログイン: 固定50曲をシャッフルして返す。
     """
     access_token = request.session.get("access_token")
@@ -36,22 +37,36 @@ async def get_favorite_tracks(request: Request):
 
     if access_token and user_id:
         try:
-            tracks = await get_saved_tracks(access_token)
-            # ユーザータグがあればマージ
-            from services.data import load_user_tags
-            user_tags_all = load_user_tags()
-            user_tracks_tags = user_tags_all.get(user_id, {})
-            result = []
-            for track in tracks:
-                track_id = track["spotify_id"]
-                tags = user_tracks_tags.get(track_id, [])
-                result.append({**track, "tags": tags})
-            return JSONResponse(result)
+            spotify_tracks = await get_saved_tracks(access_token)
+            if spotify_tracks:
+                # Spotifyお気に入り曲が取得できた場合
+                from services.data import load_user_tags
+                user_tags_all = load_user_tags()
+                user_tracks_tags = user_tags_all.get(user_id, {})
+                result = []
+                for track in spotify_tracks:
+                    track_id = track["spotify_id"]
+                    tags = user_tracks_tags.get(track_id, [])
+                    result.append({**track, "tags": tags})
+                return JSONResponse(result)
         except Exception:
-            # トークン切れなどの場合は固定曲にフォールバック
             pass
 
-    # 未ログインまたはエラー時: 固定曲をシャッフル
+        # Spotify APIが403等で失敗した場合: 固定50曲にユーザータグをマージして返す
+        from services.data import load_user_tags
+        fixed_tracks = load_tracks()
+        random.shuffle(fixed_tracks)
+        user_tags_all = load_user_tags()
+        user_tracks_tags = user_tags_all.get(user_id, {})
+        result = []
+        for track in fixed_tracks:
+            track_id = track["spotify_id"]
+            # 登録済みタグがあれば優先、なければデフォルトタグ
+            tags = user_tracks_tags.get(track_id, track.get("tags", []))
+            result.append({**track, "tags": tags})
+        return JSONResponse(result)
+
+    # 未ログイン: 固定曲をシャッフル
     tracks = load_tracks()
     random.shuffle(tracks)
     return JSONResponse(tracks)
@@ -81,3 +96,23 @@ async def set_track_tags(track_id: str, body: TagsRequest, request: Request):
 
     set_tags_for_track(track_id, user_id, body.tags)
     return JSONResponse({"track_id": track_id, "tags": body.tags, "status": "ok"})
+
+
+@router.get("/api/image-proxy")
+async def image_proxy(url: str):
+    """
+    Spotify画像をプロキシ経由で返す（CORS・mixed content回避）。
+    """
+    if not url.startswith("https://i.scdn.co/"):
+        raise HTTPException(status_code=400, detail="許可されていないURL")
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            resp = await client.get(url)
+            resp.raise_for_status()
+            return Response(
+                content=resp.content,
+                media_type=resp.headers.get("content-type", "image/jpeg"),
+                headers={"Cache-Control": "public, max-age=86400"},
+            )
+    except Exception:
+        raise HTTPException(status_code=502, detail="画像の取得に失敗しました")
