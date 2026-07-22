@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+from typing import List
 from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -8,7 +11,7 @@ router = APIRouter()
 
 
 class SuggestRequest(BaseModel):
-    moods: list[str]
+    moods: List[str]
 
 
 @router.post("/api/suggest")

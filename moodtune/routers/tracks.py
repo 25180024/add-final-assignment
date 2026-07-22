@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import random
+from typing import List
 import httpx
 from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import JSONResponse, Response
@@ -10,7 +13,7 @@ router = APIRouter()
 
 
 class TagsRequest(BaseModel):
-    tags: list[str]
+    tags: List[str]
 
 
 @router.get("/api/tracks")
@@ -98,12 +101,22 @@ async def set_track_tags(track_id: str, body: TagsRequest, request: Request):
     return JSONResponse({"track_id": track_id, "tags": body.tags, "status": "ok"})
 
 
+# Spotifyのジャケット画像が配信され得るCDNドメインのホワイトリスト。
+# i.scdn.co: Web APIやOGPメタデータで返される標準の画像ホスト
+# image-cdn-*.spotifycdn.com: oEmbed API (thumbnail_url) が返す画像ホスト
+ALLOWED_IMAGE_HOSTS = (
+    "https://i.scdn.co/",
+    "https://image-cdn-ak.spotifycdn.com/",
+    "https://image-cdn-fa.spotifycdn.com/",
+)
+
+
 @router.get("/api/image-proxy")
 async def image_proxy(url: str):
     """
     Spotify画像をプロキシ経由で返す（CORS・mixed content回避）。
     """
-    if not url.startswith("https://i.scdn.co/"):
+    if not url.startswith(ALLOWED_IMAGE_HOSTS):
         raise HTTPException(status_code=400, detail="許可されていないURL")
     try:
         async with httpx.AsyncClient(timeout=10) as client:

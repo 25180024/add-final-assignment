@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import random
 from services.data import load_tracks, load_user_tags, get_tags_for_track
 
